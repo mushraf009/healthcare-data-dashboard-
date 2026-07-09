@@ -1,0 +1,23 @@
+import random
+import time
+
+class Man:
+    def __init__(self, name):
+        self.name = name
+        self.location = (0, 0)
+        self.streets = ["Main St", "Oak Ave", "Pine Rd", "Elm St", "Maple Dr"]
+    
+    def walk(self, steps=10):
+        print(f"{self.name} starts walking...")
+        for i in range(steps):
+            x, y = self.location
+            direction = random.choice([(1, 0), (-1, 0), (0, 1), (0, -1)])
+            self.location = (x + direction[0], y + direction[1])
+            street = random.choice(self.streets)
+            print(f"Step {i+1}: {self.name} is at {self.location} on {street}")
+            time.sleep(0.5)
+        print(f"{self.name} finished walking at {self.location}\n")
+
+# Create a man and let him walk
+man = Man("John")
+man.walk(15)
